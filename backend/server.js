@@ -1,12 +1,10 @@
+import 'dotenv/config';
 import http from 'http';
-import dotenv from 'dotenv';
 import app from './app.js';
 import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import projectModel from './models/project.model.js';
-
-dotenv.config();
 
 const port = process.env.PORT || 3000;
 const server = http.createServer(app);

@@ -47,7 +47,7 @@ export default {
     - date-fns for date formatting
     - react-chartjs-2 for charts/graphs
     - firebase for backend integration
-    - @google/generative-ai for AI features
+    - openai (pointed at api.x.ai) or @google/generative-ai for AI features
 
     ## CODE QUALITY REQUIREMENTS:
     - Write clean, readable, and maintainable code

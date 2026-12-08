@@ -52,9 +52,36 @@
 ## 🧠 Tech Stack
 
 - **Frontend**: Next.js, React, TailwindCSS, Sandpack
-- **Backend**: Node.js, Express, WebSockets, Gemini AI (Google Generative AI)
+- **Backend**: Node.js, Express, WebSockets, Groq + Grok (xAI) + Gemini via `AI_PROVIDER`
 - **Auth**: JWT, Google OAuth, GitHub OAuth, OTP (WIP)
 - **Database**: MongoDB (Mongoose), Redis (chat sessions)
 - **Deployment**: Render, Vercel
+
+---
+
+## 🤖 AI providers (Groq + Grok + Gemini)
+
+Switch with `AI_PROVIDER` in `backend/.env` (see `backend/.env.example`).
+
+**Groq (default)** — keys start with `gsk_`
+```bash
+AI_PROVIDER=groq
+GROQ_API_KEY=gsk-...
+GROQ_MODEL=openai/gpt-oss-120b
+```
+
+**Grok / xAI** — keys start with `xai-`
+```bash
+AI_PROVIDER=grok
+XAI_API_KEY=xai-...
+GROK_MODEL=grok-4.7
+```
+
+**Gemini**
+```bash
+AI_PROVIDER=gemini
+GEMINI_API_KEY=...
+GEMINI_MODEL=gemini-2.0-flash
+```
 
 ---

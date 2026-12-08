@@ -1,5 +1,5 @@
 import projectModel from "../models/project.model.js";
-import { generateGeminiResponse } from "./gemini.service.js";
+import { generateChatResponse } from "./ai.service.js";
 
 
 import mongoose from "mongoose";
@@ -122,8 +122,8 @@ export const addMessageToProject = async ({ projectId, userMessage }) => {
     timestamp: new Date(),
   });
 
-  // Generate AI reply using Gemini API
-  const aiReply = await generateGeminiResponse(userMessage);
+  // Generate AI reply (Grok or Gemini via AI_PROVIDER)
+  const aiReply = await generateChatResponse(userMessage);
 
   // Add AI message to messages array
   project.messages.push({

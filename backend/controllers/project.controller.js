@@ -6,11 +6,11 @@ import userModel from '../models/user.model.js';
 
 import {validationResult} from 'express-validator';
 
-import { generateGeminiResponse } from '../services/gemini.service.js';
-
-import { generateProjectName } from '../services/gemini.service.js';
-
-import { generateProjectCodeStructure } from '../services/gemini.service.js';
+import {
+  generateChatResponse,
+  generateProjectName,
+  generateProjectCodeStructure,
+} from '../services/ai.service.js';
 import Project from '../models/project.model.js';
 import { getLatestFileVersion } from '../services/project.service.js';
 
@@ -118,7 +118,7 @@ export const createProjectWithMessage = async (req, res) => {
       messages: [{ role: 'user', content: message }],
     });
 
-    const aiResponse = await generateGeminiResponse(message);
+    const aiResponse = await generateChatResponse(message);
 
     newProject.messages.push({
       role: 'assistant',
@@ -160,8 +160,8 @@ export const addMessage = async (req, res) => {
     // Save user message
     project.messages.push({ role: 'user', content: message });
 
-    // Get AI response
-    const aiResponse = await generateGeminiResponse(message);
+    // Get AI response (Grok or Gemini via AI_PROVIDER)
+    const aiResponse = await generateChatResponse(message);
 
     // Save AI response
     project.messages.push({ role: 'assistant', content: aiResponse });
@@ -306,16 +306,15 @@ export const generateProjectCode = async (req, res) => {
       return res.status(404).json({ error: 'Project not found' });
     }
 
-    // Convert messages to Gemini-compatible format
-    const history = project.messages.map(msg => ({
-      role: msg.role === 'assistant' ? 'model' : msg.role,
-      parts: [{ text: msg.content }],
+    // Provider-agnostic history (adapters normalize for Grok / Gemini)
+    const history = project.messages.map((msg) => ({
+      role: msg.role,
+      content: msg.content,
     }));
 
-    // Add new user message to history
     history.push({
       role: 'user',
-      parts: [{ text: message }],
+      content: message,
     });
 
     // Generate new code files
